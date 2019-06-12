@@ -1,3 +1,14 @@
+**Minor Issues**
+
+* Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
+* For now, let's hide
+  * Annotation
+  * The bar graph
+
+**Project Structure**
+
+* Create a GitHub link in the repo from the docker tree to the tranql source code for requirements.txt
+
 **Unified Schema**
 
 Use TranQL's schema mechanism to address all existing KGS compliant reasoners.
