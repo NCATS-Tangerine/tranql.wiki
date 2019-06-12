@@ -20,3 +20,20 @@ We can currently invoke Robokop and ICEES. The next step is to invoke additional
 * Test direct queries to each backplane endpoint (indigo, rtx).
 * Test incorporation of each reasoner into a schema based query.
 
+**Deployment Model**
+
+* Create a Helm Chart for TranQL
+* Parameterize the chart to demonstrate
+  * Ability to deploy it in a Minikube development environment with minimal resources
+  * Ability to deploy it on a production Kubernetes cluster with more resources
+* Configure the tranql.renci.org reverse proxy to point to the new production deployment. Steps include:
+  * Get a RENCI account
+  * Get login access to the hosting machine for this NGinx server which is stars.renci.org
+  * Find the tranql reverse proxy in /etc/nginx/config.d
+  * Modify to point to the Kubernetes ingress for TranQL
+
+**Merge Answers**
+
+* Examine the answers component of a knowledge graph
+* Merge answers from multiple reasoners 
+
