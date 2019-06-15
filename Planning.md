@@ -30,7 +30,7 @@ Production currently runs from a production Mesos cluster. Applications are conf
 
 We'll be moving production to a Kubernetes cluster.
   * **Development**: For local development, use Minikube. It is a Kubernetes version for the desktop.
-    * If your desktop doesn't host it well, we can create a virtual machine.
+    * If your desktop doesn't host it effectively, we can create a virtual machine.
     * See these [steps](https://github.com/NCATS-Tangerine/tranql/blob/master/kubernetes/log.txt) for installing and using Minikube with TranQL
     * The containing directory contains the pod, deployment, service, and ingress artifacts for TranQL.
   * **Production**: We are configuring a local Kube cluster. That work is pending. Artifacts deployable to Minikube should be deployable to the new cluster.
