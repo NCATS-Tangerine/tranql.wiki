@@ -65,3 +65,7 @@ We can currently invoke Robokop and ICEES. The next step is to invoke additional
   * This means creating the union of answers from generated sub-questions.
   * For schema based questions, it's more complicated. The portion of the original question (node/edge) must be matched to the content of the answer.
 
+**TangeReasoner**
+
+* Run [RedisGraph](https://hub.docker.com/r/redislabs/redisgraph/) using the docker instructions.
+
