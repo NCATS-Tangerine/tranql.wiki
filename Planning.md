@@ -28,8 +28,33 @@ We currently have two copies of requirements.txt. One is at tranql/tranql. The o
 
 3. Allow the user to review all cached queries. Selecting one should populate the query editor.
 
-4. Make it possible to minimize the query editor the way we can with the legend. 
+4. Add the ability to minimize the query editor (as we can with the legend). 
 
+5. Provide a link to [documentation](https://researchsoftwareinstitute.github.io/data-translator/apps/tranql)
+
+**Continuous Deployment**
+
+* Create a [Jenkins](https://stars-app.renci.org/jenkins/job/tranql-server/) Job to automate querying the TranQL API
+* Verify each query produces the expected answers
+
+**Merge Answers**
+
+* Examine the answers component of a knowledge graph. This is the element that binds nodes and edges in the question to values returned in the knowledge_graph. 
+* Merge answers from multiple reasoners.
+  * This means creating the union of answers from generated sub-questions.
+  * For schema based questions, it's more complicated. The portion of the original question (node/edge) must be matched to the content of the answer.
+  * Create unit tests to verify schema merge works as expected.
+
+**Extended Unified Schema Query**
+
+Use TranQL's schema mechanism to address all existing KGS compliant reasoners.
+
+We can currently invoke Robokop and ICEES. The next step is to invoke additional reasoners conforming to the KGS spec. These include Indigo and RTX. See the [API registry](https://github.com/NCATS-Tangerine/translator-api-registry) for details on their APIs. Tasks include:
+* Locate the schema URL for each
+* Create sample requests establishing KGS compliance
+* Create a TranQL backplane endpoint for each managing version incompatibilities.
+* Test direct queries to each backplane endpoint (indigo, rtx).
+* Test incorporation of each reasoner into a schema based query.
 
 ## Production Environment
 
@@ -52,17 +77,6 @@ We'll be moving production to a Kubernetes cluster.
     * The containing directory contains the pod, deployment, service, and ingress artifacts for TranQL.
   * **Production**: We are configuring a local Kube cluster. That work is pending. Artifacts deployable to Minikube should be deployable to the new cluster.
 
-**Unified Schema**
-
-Use TranQL's schema mechanism to address all existing KGS compliant reasoners.
-
-We can currently invoke Robokop and ICEES. The next step is to invoke additional reasoners conforming to the KGS spec. These include Indigo and RTX. See the [API registry](https://github.com/NCATS-Tangerine/translator-api-registry) for details on their APIs. Tasks include:
-* Locate the schema URL for each
-* Create sample requests establishing KGS compliance
-* Create a TranQL backplane endpoint for each managing version incompatibilities.
-* Test direct queries to each backplane endpoint (indigo, rtx).
-* Test incorporation of each reasoner into a schema based query.
-
 **Deployment Model**
 
 * [Create a Helm Chart](https://docs.bitnami.com/kubernetes/how-to/create-your-first-helm-chart/) for TranQL
@@ -74,13 +88,6 @@ We can currently invoke Robokop and ICEES. The next step is to invoke additional
   * Get login access to the hosting machine for this NGinx server which is stars.renci.org
   * Find the tranql reverse proxy in /etc/nginx/config.d
   * Modify to point to the Kubernetes ingress for TranQL
-
-**Merge Answers**
-
-* Examine the answers component of a knowledge graph. This is the element that binds nodes and edges in the question to values returned in the knowledge_graph. 
-* Merge answers from multiple reasoners.
-  * This means creating the union of answers from generated sub-questions.
-  * For schema based questions, it's more complicated. The portion of the original question (node/edge) must be matched to the content of the answer.
 
 **TangeReasoner**
 
