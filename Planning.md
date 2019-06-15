@@ -6,13 +6,30 @@
   * Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
 
 ### Configuration
+The recent tool bar development looks really good. Here are a few items to prepare features that are ready for production to show and to preserve others for further development:
+
 * For now, let's hide these tools:
   * Annotation
   * The bar graph
 
 ### Project Structure
+We currently have two copies of requirements.txt. One is at tranql/tranql. The other is at tranql/docker/tranql-base. The second one should be replaced by a link to the first. 
+* Create a symbolic link in the repo from the docker tree to the tranql source code for requirements.txt. See this [discussion](https://stackoverflow.com/questions/954560/how-does-git-handle-symbolic-links) for reference.
 
-* Create a GitHub link in the repo from the docker tree to the tranql source code for requirements.txt
+## Query Management and Help
+
+1. It's virtually impossible for a new user to make sense of the application at this point. They have neither documentation nor examples to follow. To remedy this:
+* Create a corpus of ten example queries of increasing complexity.
+* Each should have a substantial comment to explain what the query is doing.
+* Provide a tool or other trigger for displaying a list of example queries.
+* Selecting a query in the list should populate the query editor with the text of the query.
+
+2. Save the state of the query in the query editor in the cache.
+
+3. Allow the user to review all cached queries. Selecting one should populate the query editor.
+
+4. Make it possible to minimize the query editor the way we can with the legend. 
+
 
 ## Production Environment
 
