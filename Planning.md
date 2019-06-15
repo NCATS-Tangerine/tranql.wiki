@@ -1,16 +1,16 @@
 
 ## Development Steps (Beta 1)
 
-### Bug Fixes
-* Issues to Fix:
-  * Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
-
 ### Configuration
 The recent tool bar development looks really good. Here are a few items to prepare features that are ready for production to show and to preserve others for further development:
 
 * For now, let's hide these tools:
   * Annotation
   * The bar graph
+
+### Bug Fixes
+
+* Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
 
 ### Project Structure
 We currently have two copies of requirements.txt. One is at tranql/tranql. The other is at tranql/docker/tranql-base. The second one should be replaced by a link to the first. 
