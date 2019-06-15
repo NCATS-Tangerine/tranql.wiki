@@ -1,13 +1,39 @@
-**Minor Issues**
 
-* Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
-* For now, let's hide
+## Development Steps (Beta 1)
+
+### Bug Fixes
+* Issues to Fix:
+  * Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
+
+### Configuration
+* For now, let's hide these tools:
   * Annotation
   * The bar graph
 
-**Project Structure**
+### Project Structure
 
 * Create a GitHub link in the repo from the docker tree to the tranql source code for requirements.txt
+
+## Production Environment
+
+It's time to move towards a production deployment and towards a new production environment.
+
+### Mesos
+Production currently runs from a production Mesos cluster. Applications are configured via Marathon and executed in Mesos. This cluster has been up for several years.
+* The [Marathon](http://stars-c0.edc.renci.org:8080/ui/#/apps) UI
+* The [Mesos](http://stars-c0.edc.renci.org:5050/#/)
+* TranQL App [configuration](http://stars-c0.edc.renci.org:8080/ui/#/apps/%2Ftranql-app/configuration?modal=edit-app--%2Ftranql-app--2019-05-14T14%3A40%3A50.974Z)
+* TranQL Backplane [configuration](http://stars-c0.edc.renci.org:8080/ui/#/apps/%2Ftranql-backplane/configuration?modal=edit-app--%2Ftranql-backplane--2019-05-14T14%3A40%3A43.338Z)
+* When development is complete, deploy by restarting these services.
+
+### Kubernetes (K8s)
+
+We'll be moving production to a Kubernetes cluster.
+  * **Development**: For local development, use Minikube. It is a Kubernetes version for the desktop.
+    * If your desktop doesn't host it well, we can create a virtual machine.
+    * See these [steps](https://github.com/NCATS-Tangerine/tranql/blob/master/kubernetes/log.txt) for installing and using Minikube with TranQL
+    * The containing directory contains the pod, deployment, service, and ingress artifacts for TranQL.
+  * **Production**: We are configuring a local Kube cluster. That work is pending. Artifacts deployable to Minikube should be deployable to the new cluster.
 
 **Unified Schema**
 
@@ -22,7 +48,7 @@ We can currently invoke Robokop and ICEES. The next step is to invoke additional
 
 **Deployment Model**
 
-* Create a Helm Chart for TranQL
+* [Create a Helm Chart](https://docs.bitnami.com/kubernetes/how-to/create-your-first-helm-chart/) for TranQL
 * Parameterize the chart to demonstrate
   * Ability to deploy it in a Minikube development environment with minimal resources
   * Ability to deploy it on a production Kubernetes cluster with more resources
@@ -34,6 +60,8 @@ We can currently invoke Robokop and ICEES. The next step is to invoke additional
 
 **Merge Answers**
 
-* Examine the answers component of a knowledge graph
-* Merge answers from multiple reasoners 
+* Examine the answers component of a knowledge graph. This is the element that binds nodes and edges in the question to values returned in the knowledge_graph. 
+* Merge answers from multiple reasoners.
+  * This means creating the union of answers from generated sub-questions.
+  * For schema based questions, it's more complicated. The portion of the original question (node/edge) must be matched to the content of the answer.
 
