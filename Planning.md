@@ -1,16 +1,15 @@
 
 ## Development Steps (Beta 1)
 
-### Configuration
-The recent tool bar development looks really good. Here are a few items to prepare features that are ready for production to show and to preserve others for further development:
-
+### Look and Feel Details
 * For now, let's hide these tools:
   * Annotation
   * The bar graph
+* For discussion - the visualization real estate is getting a bit cramped by the schema/graph banner and the toolbar. Are there other ways to arrange this to leave more of the view clear?
 
 ### Bug Fixes
 
-* When the browser window resizes, the 3D visualization does not. Please correct this so the force-graph component resizes smoothly to fit in the browser window as the browser window resizes.
+* When the browser window resizes, the 3D visualization does not. Change this so the force-graph component resizes smoothly to fit in the browser window as the browser window resizes.
 * Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
 
 ### Project Structure
