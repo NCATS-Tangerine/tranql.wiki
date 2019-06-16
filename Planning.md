@@ -10,6 +10,7 @@ The recent tool bar development looks really good. Here are a few items to prepa
 
 ### Bug Fixes
 
+* When the browser window resizes, the 3D visualization does not. Please correct this so the force-graph component resizes smoothly to fit in the browser window as the browser window resizes.
 * Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
 
 ### Project Structure
