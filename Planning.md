@@ -1,5 +1,5 @@
 
-## Development Steps (Beta 1)
+## 1. Development Steps (Beta 1)
 
 ### Look and Feel Details
 * For now, let's hide these tools:
@@ -12,7 +12,7 @@
 * When the browser window resizes, the 3D visualization does not. Change this so the force-graph component resizes smoothly to fit in the browser window as the browser window resizes.
 * Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
 
-## Production Environment
+## 2. Deploy to Production Environment
 
 It's time to move towards a production deployment and towards a new production environment.
 
@@ -45,7 +45,7 @@ We'll be moving production to a Kubernetes cluster.
   * Find the tranql reverse proxy in /etc/nginx/config.d
   * Modify to point to the Kubernetes ingress for TranQL
 
-## Hackathon (Beta 2)
+## 3. Hackathon (Beta 2)
  
 ### Project Structure
 We currently have two copies of requirements.txt. One is at tranql/tranql. The other is at tranql/docker/tranql-base. The second one should be replaced by a link to the first. 
