@@ -9,6 +9,8 @@
 
 ### Bug Fixes
 
+* Formerly, when I ran the workflow-5 or workflow-4 queries (tranql/queries/*), the legend included population_of_individual_organism, chemical_substance, etc. Now, it seems to contain far fewer items and the result graph is much smaller. Haven't had a chance to investigate but are the TimeOut errors from the async module dropping answers? Maybe try w/o async.
+
 * When the browser window resizes, the 3D visualization does not. Change this so the force-graph component resizes smoothly to fit in the browser window as the browser window resizes.
 * Minimizing the legend sometimes leaves two minimized bars. May have to do with an interaction with schema display.
 
